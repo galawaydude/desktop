@@ -1,8 +1,8 @@
 # desktop
 
-My [Omarchy](https://omarchy.org) desktop, so a new machine can look and behave like this one: a floating island in the middle of a clear bar, a control centre under it, and wallpaper changes drawn by a shader.
+My desktop, so a new machine can look and behave like this one: a floating island in the middle of a clear bar, a control centre under it, and wallpaper changes drawn by a shader.
 
-Built on Omarchy 4.5.0 (Hyprland 0.56). It is a set of Omarchy shell plugins plus a little config, not a fork: nothing under `/usr/share/omarchy` is touched.
+It is a set of shell plugins plus a little config. They run on [Omarchy](https://omarchy.org) 4.5.0 or later (Hyprland 0.56) and change nothing in the system's own files.
 
 ## What is in it
 
