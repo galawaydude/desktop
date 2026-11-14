@@ -1,6 +1,6 @@
 import QtQuick
 import Quickshell
-import Quickshell.Services.Mpris
+import Quickshell.Io
 import qs.Ui
 import qs.Commons
 import qs.Commons as Commons
@@ -39,23 +39,16 @@ BarWidget {
   readonly property bool sidePills: setting("sidePills", true) !== false
 
   // ---------------------------------------------------------------- media
-  readonly property var players: Mpris.players ? Mpris.players.values : []
-  // Whatever is playing wins; otherwise the first player that has a track.
-  readonly property var activePlayer: {
-    var withTrack = null
-    for (var i = 0; i < players.length; i++) {
-      var p = players[i]
-      if (!p) continue
-      if (p.isPlaying) return p
-      if (!withTrack && (p.trackTitle || p.trackArtist)) withTrack = p
-    }
-    return withTrack
-  }
-  readonly property bool hasMedia: activePlayer !== null && !!(activePlayer.trackTitle || activePlayer.trackArtist)
-  readonly property bool isPlaying: !!activePlayer && !!activePlayer.isPlaying
+  // Only media that has actually been heard counts (MediaSource.qml).
+  MediaSource { id: media }
+  readonly property var activePlayer: media.player
+  readonly property bool hasMedia: media.hasMedia
+  readonly property bool isPlaying: media.isPlaying
   readonly property string title: activePlayer ? (activePlayer.trackTitle || "") : ""
   readonly property string artist: activePlayer ? (activePlayer.trackArtist || "") : ""
   readonly property string artUrl: activePlayer && activePlayer.trackArtUrl ? activePlayer.trackArtUrl : ""
+
+  readonly property string analyserConfig: Qt.resolvedUrl("cava.conf").toString().replace(/^file:\/\//, "")
 
   readonly property color foreground: bar ? bar.barForeground : Commons.Color.foreground
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
@@ -296,10 +289,10 @@ BarWidget {
       }
     }
 
-    // Moving bars. They do not follow the sound: they step to new heights a
-    // few times a second while something plays and rest when it does not. A
-    // step redraws the bar, so it is nine a second rather than every frame,
-    // and none at all while paused or with animations turned off.
+    // Moving bars. With cava installed they follow the sound: it runs only
+    // while something plays, at twenty frames a second. Without it, or if it
+    // stops, they step to new heights a few times a second instead. Either
+    // way nothing runs while paused or with animations turned off.
     Row {
       id: bars
       anchors.verticalCenter: parent.verticalCenter
@@ -308,12 +301,37 @@ BarWidget {
       readonly property real maxHeight: Style.space(12)
       readonly property var rest: [0.25, 0.4, 0.3, 0.5, 0.3, 0.4, 0.25]
       property var levels: rest
+      readonly property bool wanted: root.isPlaying && face.visible && !Style.reduceMotion
+      // True once cava has sent a frame; false again when it stops.
+      property bool live: false
+      onWantedChanged: {
+        if (wanted) analyser.running = true
+        else { analyser.running = false; live = false; levels = rest }
+      }
+
+      Process {
+        id: analyser
+        command: ["cava", "-p", root.analyserConfig]
+        stdout: SplitParser {
+          onRead: function(line) {
+            var parts = String(line).split(";")
+            if (parts.length < bars.count) return
+            var next = []
+            for (var i = 0; i < bars.count; i++) {
+              var v = parseInt(parts[i], 10)
+              next.push(Math.max(0.12, Math.min(1, (isFinite(v) ? v : 0) / 100)))
+            }
+            bars.levels = next
+            bars.live = true
+          }
+        }
+        onExited: bars.live = false
+      }
 
       Timer {
         interval: 110
         repeat: true
-        running: root.isPlaying && face.visible && !Style.reduceMotion
-        onRunningChanged: if (!running) bars.levels = bars.rest
+        running: bars.wanted && !bars.live
         onTriggered: {
           var next = []
           for (var i = 0; i < bars.count; i++) next.push(0.2 + Math.random() * 0.8)

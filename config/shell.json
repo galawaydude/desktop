@@ -6,7 +6,7 @@
         {
           "id": "galawaydude.clock",
           "birthYear": 0,
-          "format": "HH:mm",
+          "format": "ddd d MMM h:mm AP",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "lifeExpectancy": 60,
           "verticalFormat": "HH\n—\nmm"

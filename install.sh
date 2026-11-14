@@ -96,6 +96,8 @@ if [[ ! -e $HOME/.local/share/alarm/beeps.ogg ]]; then
   fi
 fi
 
+command -v cava >/dev/null || say "Note: cava is not installed, so the island's bars will not follow the audio (omarchy pkg add cava)."
+
 say "Restarting the shell"
 run omarchy restart shell
 

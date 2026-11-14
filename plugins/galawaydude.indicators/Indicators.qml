@@ -105,20 +105,12 @@ BarWidget {
   }
 
   // ---- media
-  readonly property var mediaPlayers: Mpris.players ? Mpris.players.values : []
-  readonly property var mediaPlayer: {
-    var withTrack = null
-    for (var i = 0; i < mediaPlayers.length; i++) {
-      var p = mediaPlayers[i]
-      if (!p) continue
-      if (p.isPlaying) return p
-      if (!withTrack && (p.trackTitle || p.trackArtist)) withTrack = p
-    }
-    return withTrack
-  }
-  readonly property bool hasMedia: mediaPlayer !== null && !!(mediaPlayer.trackTitle || mediaPlayer.trackArtist)
-  readonly property real mediaLength: hasMedia && mediaPlayer.lengthSupported && mediaPlayer.length > 0 ? mediaPlayer.length : 0
-  readonly property real mediaPosition: hasMedia && mediaPlayer.positionSupported ? Math.max(0, mediaPlayer.position) : 0
+  // Only media that has actually been heard counts (MediaSource.qml).
+  MediaSource { id: mediaSource }
+  readonly property var mediaPlayer: mediaSource.player
+  readonly property bool hasMedia: mediaSource.hasMedia
+  readonly property real mediaLength: hasMedia && mediaPlayer && mediaPlayer.lengthSupported && mediaPlayer.length > 0 ? mediaPlayer.length : 0
+  readonly property real mediaPosition: hasMedia && mediaPlayer && mediaPlayer.positionSupported ? Math.max(0, mediaPlayer.position) : 0
 
   function clockTime(seconds) {
     var total = Math.max(0, Math.floor(seconds))
@@ -451,7 +443,7 @@ BarWidget {
       Timer {
         interval: 1000
         repeat: true
-        running: root.hasMedia && root.mediaPlayer.isPlaying && root.mediaLength > 0
+        running: root.hasMedia && root.mediaPlayer && root.mediaPlayer.isPlaying && root.mediaLength > 0
         onTriggered: if (root.mediaPlayer) root.mediaPlayer.positionChanged()
       }
 
@@ -460,7 +452,7 @@ BarWidget {
         id: player
         width: Style.space(210)
         height: controlsRow.columnHeight
-        readonly property string art: root.hasMedia && root.mediaPlayer.trackArtUrl ? root.mediaPlayer.trackArtUrl : ""
+        readonly property string art: root.hasMedia && root.mediaPlayer && root.mediaPlayer.trackArtUrl ? root.mediaPlayer.trackArtUrl : ""
         readonly property int coverSize: Math.min(width - Style.space(40), Style.space(150))
 
         Column {
@@ -517,7 +509,7 @@ BarWidget {
             Text {
               width: parent.width
               textFormat: Text.PlainText
-              text: root.hasMedia ? (root.mediaPlayer.trackTitle || "") : "Nothing playing"
+              text: root.hasMedia && root.mediaPlayer ? (root.mediaPlayer.trackTitle || "") : "Nothing playing"
               color: controls.text
               opacity: root.hasMedia ? 1 : 0.6
               font.family: controls.font
@@ -530,7 +522,7 @@ BarWidget {
             Text {
               width: parent.width
               textFormat: Text.PlainText
-              text: root.hasMedia ? (root.mediaPlayer.trackArtist || "") : ""
+              text: root.hasMedia && root.mediaPlayer ? (root.mediaPlayer.trackArtist || "") : ""
               visible: text !== ""
               color: controls.text
               opacity: 0.7
@@ -600,19 +592,19 @@ BarWidget {
               anchors.verticalCenter: parent.verticalCenter
               iconText: "󰒮"
               foreground: controls.text
-              enabled: root.hasMedia && root.mediaPlayer.canGoPrevious
+              enabled: root.hasMedia && root.mediaPlayer && root.mediaPlayer.canGoPrevious
               opacity: enabled ? 1.0 : 0.35
               onClicked: if (root.mediaPlayer) root.mediaPlayer.previous()
             }
 
             Button {
               anchors.verticalCenter: parent.verticalCenter
-              iconText: root.hasMedia && root.mediaPlayer.isPlaying ? "󰏤" : "󰐊"
+              iconText: root.hasMedia && root.mediaPlayer && root.mediaPlayer.isPlaying ? "󰏤" : "󰐊"
               foreground: controls.text
               iconSize: Style.font.iconLarge
               horizontalPadding: Style.spacing.panelGap
               bordered: true
-              enabled: root.hasMedia && root.mediaPlayer.canTogglePlaying
+              enabled: root.hasMedia && root.mediaPlayer && root.mediaPlayer.canTogglePlaying
               opacity: enabled ? 1.0 : 0.35
               onClicked: if (root.mediaPlayer) root.mediaPlayer.togglePlaying()
             }
@@ -621,7 +613,7 @@ BarWidget {
               anchors.verticalCenter: parent.verticalCenter
               iconText: "󰒭"
               foreground: controls.text
-              enabled: root.hasMedia && root.mediaPlayer.canGoNext
+              enabled: root.hasMedia && root.mediaPlayer && root.mediaPlayer.canGoNext
               opacity: enabled ? 1.0 : 0.35
               onClicked: if (root.mediaPlayer) root.mediaPlayer.next()
             }

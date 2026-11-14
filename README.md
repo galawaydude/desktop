@@ -8,7 +8,7 @@ It is a set of shell plugins plus a little config. They run on [Omarchy](https:/
 
 | Piece | Where | What it does |
 |---|---|---|
-| Island | `plugins/galawaydude.island` | Paints one pill behind the centre of the bar and keeps it centred, so the group opens from its middle. Shows a cover and moving bars while something plays. |
+| Island | `plugins/galawaydude.island` | Paints one pill behind the centre of the bar and keeps it centred, so the group opens from its middle. Shows a cover and bars that follow the sound while something plays. |
 | Control centre | `plugins/galawaydude.indicators` | Click the clock: a card with the player, every indicator as a tile, and a calendar with the year's progress. Hovering the island still slides the indicators out. |
 | Clock | `plugins/galawaydude.clock` | Omarchy's clock, with left click opening the control centre. |
 | Wallpaper transitions | `plugins/galawaydude.background` | Omarchy's background plugin with the reveal replaced by two shader transitions: pixel colonies eating through the old wallpaper, and an outline drawn around the wallpaper's character. |
@@ -36,6 +36,9 @@ The plugin ids start with `galawaydude.`, and `config/shell.json` refers to them
 - **Alarm sounds.** The fallback ring is generated at install; a custom one goes at `~/.config/alarm/sound`.
 
 ## Things worth knowing
+
+- **The bars use `cava`.** With it installed (`omarchy pkg add cava`) they follow the audio, and it only runs while something is playing. Without it they fall back to a plain animation.
+- **Media has to be heard to count.** A player only shows in the island and the control centre once its app has had an audio stream open for a second, which keeps a browser's silent hover previews out.
 
 - **Edits need a shell restart.** After changing a plugin file, run `omarchy restart shell`; the running shell keeps the old code otherwise.
 - **The island reads the bar's structure.** It finds the centre of Omarchy's bar by its shape. If a future Omarchy rearranges the bar, the pill stops being drawn until the plugin is adjusted; the widgets themselves keep working.
