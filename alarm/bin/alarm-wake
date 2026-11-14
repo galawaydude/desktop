@@ -1,0 +1,17 @@
+#!/bin/bash
+# Run by alarm.service as root: block sleep + lid suspend, then ring as the user.
+# logind refuses inhibitors while a suspend/resume is still in progress, so retry.
+
+user=$1
+uid=$(id -u "$user")
+
+for _ in $(seq 60); do
+  systemd-inhibit --what=sleep:idle:handle-lid-switch --who=alarm --why=Ringing --mode=block sleep infinity &
+  inhibitor=$!
+  sleep 1
+  kill -0 $inhibitor 2>/dev/null && break
+done
+trap 'kill $inhibitor 2>/dev/null' EXIT
+
+runuser -u "$user" -- env XDG_RUNTIME_DIR=/run/user/$uid DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$uid/bus \
+  "$(getent passwd "$user" | cut -d: -f6)/.local/bin/alarm-ring"

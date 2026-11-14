@@ -1,0 +1,52 @@
+# omarchy-setup
+
+My [Omarchy](https://omarchy.org) desktop, so a new machine can look and behave like this one: a floating island in the middle of a clear bar, a control centre under it, and wallpaper changes drawn by a shader.
+
+Built on Omarchy 4.5.0 (Hyprland 0.56). It is a set of Omarchy shell plugins plus a little config, not a fork: nothing under `/usr/share/omarchy` is touched.
+
+## What is in it
+
+| Piece | Where | What it does |
+|---|---|---|
+| Island | `plugins/galawaydude.island` | Paints one pill behind the centre of the bar and keeps it centred, so the group opens from its middle. Shows a cover and moving bars while something plays. |
+| Control centre | `plugins/galawaydude.indicators` | Click the clock: a card with the player, every indicator as a tile, and a calendar with the year's progress. Hovering the island still slides the indicators out. |
+| Clock | `plugins/galawaydude.clock` | Omarchy's clock, with left click opening the control centre. |
+| Wallpaper transitions | `plugins/galawaydude.background` | Omarchy's background plugin with the reveal replaced by two shader transitions: pixel colonies eating through the old wallpaper, and an outline drawn around the wallpaper's character. |
+| Alarm | `plugins/galawaydude.alarm`, `alarm/` | A daily alarm that wakes the laptop from suspend, with a prompt to set it. |
+| Theme | `theme/918742` | The jade palette and icon colour. |
+| Layout | `config/shell.json` | Which widget sits where on the bar, and the clear bar background. |
+
+Four more plugins are used but live in their own repos, and `install.sh` clones them: [omarchy-overview](https://github.com/galawaydude/omarchy-overview), [omarchy-sysmon](https://github.com/galawaydude/omarchy-sysmon), [omarchy-timer](https://github.com/galawaydude/omarchy-timer) and [omarchy-key-promoter](https://github.com/ForrestKnight/omarchy-key-promoter).
+
+## Install
+
+```sh
+git clone https://github.com/galawaydude/omarchy-setup
+cd omarchy-setup
+./install.sh        # ./install.sh -n only says what it would do
+```
+
+Anything it replaces is kept beside it with a `.bak.<time>` suffix. When it finishes it lists the three things it leaves to you: adding wallpapers, the alarm's one-time root setup, and making outline maps.
+
+The plugin ids start with `galawaydude.`, and `config/shell.json` refers to them by that name, so they keep that name whatever the user on the new machine is called.
+
+## Not in the repo
+
+- **Wallpapers.** Most of mine are other people's artwork, which is not mine to republish.
+- **Outline maps.** They are made from each wallpaper, so they are made again on each machine (`make-outline.py`, see the end of `install.sh`).
+- **Alarm sounds.** The fallback ring is generated at install; a custom one goes at `~/.config/alarm/sound`.
+
+## Things worth knowing
+
+- **Edits need a shell restart.** After changing a plugin file, run `omarchy restart shell`; the running shell keeps the old code otherwise.
+- **The island reads the bar's structure.** It finds the centre of Omarchy's bar by its shape. If a future Omarchy rearranges the bar, the pill stops being drawn until the plugin is adjusted; the widgets themselves keep working.
+- **Copied plugins do not follow Omarchy.** The clock, background and indicators are copies of Omarchy's own, so Omarchy's later fixes to those do not reach them.
+- **Island settings** go on its entry in `shell.json`: `centred` (default true), `sidePills` (pills behind the left and right ends too), `inset`, `padding`. On the indicators entry, `hoverReveal: false` turns the hover slide off.
+
+## Credits and licence
+
+The wallpaper transitions are from [pocket-dots](https://github.com/diegoMalagrida/pocket-dots) by Diego Malagrida: `shaders/wallfx.frag` is his file unmodified, and `make-maps.py` and `make-outline.py` are adapted from his `wallfx` script. The island's look is after his notch; none of that code is his.
+
+The clock, background and indicators plugins are derived from Omarchy's own (MIT).
+
+Because the transition code is GPL-3.0, this repository is distributed under GPL-3.0; see `LICENSE`.

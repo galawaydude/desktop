@@ -1,0 +1,30 @@
+#!/bin/bash
+# Root side of the alarm: turns the user's ~/.config/alarm/time into alarm.timer.
+# Run by alarm-config.path whenever that file changes. Content: "HH:MM", or "#HH:MM" when off.
+
+conf=$1
+line=$(head -c 16 "$conf" 2>/dev/null | head -1)
+[[ $line =~ ^(#?)(([01][0-9]|2[0-3]):[0-5][0-9])$ ]] || exit 1
+off=${BASH_REMATCH[1]}
+time=${BASH_REMATCH[2]}
+
+cat >/etc/systemd/system/alarm.timer <<EOF
+[Unit]
+Description=Alarm at $time
+
+[Timer]
+OnCalendar=*-*-* $time:00
+WakeSystem=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
+EOF
+systemctl daemon-reload
+
+if [[ $off ]]; then
+  systemctl disable --now alarm.timer
+else
+  systemctl enable alarm.timer
+  systemctl restart alarm.timer
+fi

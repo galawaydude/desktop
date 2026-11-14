@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "galawaydude.island",
+  "name": "Island",
+  "version": "1.0.0",
+  "author": "galawaydude",
+  "description": "Turns the centre of the bar into a floating island and shows what is playing in it: a small cover and moving bars, with playback controls on click.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "Island.qml"
+  },
+  "barWidget": {
+    "displayName": "Island",
+    "description": "Floating pill behind the centre of the bar, with now-playing cover, bars and a playback popup. Place it last in centerEnd.",
+    "category": "Media",
+    "aliases": ["island", "notch", "media", "now playing"],
+    "defaultSection": "centerEnd",
+    "allowMultiple": false
+  }
+}

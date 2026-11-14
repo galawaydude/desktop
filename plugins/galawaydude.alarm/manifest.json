@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "galawaydude.alarm",
+  "name": "Alarm",
+  "version": "0.1.0",
+  "author": "galawaydude",
+  "license": "MIT",
+  "description": "Prompt for setting the daily wake-up alarm.",
+  "kinds": ["overlay"],
+  "entryPoints": {
+    "overlay": "Prompt.qml"
+  }
+}

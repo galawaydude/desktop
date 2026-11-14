@@ -1,0 +1,82 @@
+#!/bin/bash
+# Daily alarm that wakes the laptop from suspend (lid closed is fine).
+#   alarm              show status
+#   alarm set 05:00    set/change the time (turns it on)
+#   alarm off | on     disable / enable
+#   alarm stop         stop a ringing alarm
+#   alarm test         ring now
+#   alarm install      one-time root setup (after this, no sudo needed)
+
+set -e
+conf=$HOME/.config/alarm/time
+mkdir -p "${conf%/*}"
+current=$(cat "$conf" 2>/dev/null || echo "#04:00")
+
+install_root() {
+  local src=$HOME/.local/share/alarm/root
+  sudo install -m 755 -o root -g root "$src/alarm-apply" "$HOME/.local/bin/alarm-wake" /usr/local/bin/
+  sudo tee /etc/systemd/system/alarm.service >/dev/null <<EOF
+[Unit]
+Description=Alarm
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/alarm-wake $USER
+EOF
+  sudo tee /etc/systemd/system/alarm-config.path >/dev/null <<EOF
+[Unit]
+Description=Apply alarm time changes
+
+[Path]
+PathChanged=$conf
+
+[Install]
+WantedBy=paths.target
+EOF
+  sudo tee /etc/systemd/system/alarm-config.service >/dev/null <<EOF
+[Unit]
+Description=Apply alarm time
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/alarm-apply $conf
+EOF
+  sudo systemctl daemon-reload
+  sudo systemctl enable --now alarm-config.path
+  sudo /usr/local/bin/alarm-apply "$conf"
+}
+
+write() {
+  printf '%s\n' "$1" >"$conf"
+  sleep 1
+  "$0"
+}
+
+case "$1" in
+set)
+  t=$2
+  [[ $t =~ ^[0-9]:[0-5][0-9]$ ]] && t=0$t
+  [[ $t =~ ^([01][0-9]|2[0-3]):[0-5][0-9]$ ]] || { echo "usage: alarm set HH:MM"; exit 1; }
+  write "$t"
+  ;;
+off) write "#${current#\#}" ;;
+on) write "${current#\#}" ;;
+install)
+  [[ -f $conf ]] || printf '%s\n' "$current" >"$conf"
+  install_root
+  "$0"
+  ;;
+stop)
+  pid=$(cat "$XDG_RUNTIME_DIR/alarm-ring.pid" 2>/dev/null) || { echo "not ringing"; exit 0; }
+  pkill -P "$pid"; kill "$pid" 2>/dev/null; echo "stopped"
+  ;;
+test) "$HOME/.local/bin/alarm-ring" ;;
+"")
+  if systemctl is-enabled -q alarm.timer 2>/dev/null; then
+    systemctl list-timers alarm.timer --no-pager | head -2
+  else
+    echo "alarm off (${current#\#})"
+  fi
+  ;;
+*) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//' ;;
+esac
