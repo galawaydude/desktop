@@ -1,6 +1,6 @@
 #!/bin/bash
-# Puts this Omarchy setup onto a machine: the plugins, the theme colours, the
-# bar layout and the alarm. Anything it would overwrite is kept beside it with
+# Puts this desktop onto a machine: the shell plugins, the bar layout and the
+# alarm. Anything it would overwrite is kept beside it with
 # a .bak.<time> suffix. Run it again any time; it is safe to repeat.
 #
 #   ./install.sh        install everything
@@ -21,7 +21,6 @@ run() {
 command -v omarchy >/dev/null || { say "This needs Omarchy (the omarchy command was not found)."; exit 1; }
 
 plugins=$HOME/.config/omarchy/plugins
-themes=$HOME/.config/omarchy/themes
 config=$HOME/.config/omarchy/shell.json
 
 # Keep whatever is already at a path before something replaces it.
@@ -71,15 +70,6 @@ galawaydude.sysmon https://github.com/galawaydude/omarchy-sysmon.git
 galawaydude.timer https://github.com/galawaydude/omarchy-timer.git
 EOF
 
-say "Theme colours (918742)"
-run mkdir -p "$themes/918742/backgrounds" "$HOME/.config/omarchy/backgrounds/918742"
-for file in colors.toml icons.theme; do
-  if [[ -e $themes/918742/$file ]] && ! cmp -s "$here/theme/918742/$file" "$themes/918742/$file"; then
-    keep "$themes/918742/$file"
-  fi
-  run cp "$here/theme/918742/$file" "$themes/918742/$file"
-done
-
 say "Bar layout and shell settings"
 if [[ -e $config ]] && ! cmp -s "$here/config/shell.json" "$config"; then keep "$config"; fi
 run cp "$here/config/shell.json" "$config"
@@ -111,18 +101,15 @@ run omarchy restart shell
 
 cat <<'EOF'
 
-Done. Three things are left to you:
+Done. Two things are left to you:
 
-  1. Wallpapers are not in this repo. Put yours in
-     ~/.config/omarchy/backgrounds/918742/ and then run:  omarchy theme set 918742
-
-  2. The alarm needs its one-time root setup (it asks for your password):
+  1. The alarm needs its one-time root setup (it asks for your password):
        alarm install
 
-  3. The outline wallpaper transition needs a map per wallpaper. For each one,
+  2. The outline wallpaper transition needs a map per wallpaper. For each one,
      from ~/.config/omarchy/plugins/galawaydude.background:
        uv run --python 3.12 --with "rembg[cpu]" --with opencv-python-headless \
-         --with numpy --with pillow make-outline.py ~/.config/omarchy/backgrounds/918742
+         --with numpy --with pillow make-outline.py <folder of wallpapers>
      It downloads a 214 MB model the first time and uses 8 to 9 GB of memory
      per image, so run it when the machine is otherwise idle. Wallpapers
      without a map use the pixel-colony transition.

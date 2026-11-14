@@ -1,4 +1,4 @@
-# omarchy-setup
+# desktop
 
 My [Omarchy](https://omarchy.org) desktop, so a new machine can look and behave like this one: a floating island in the middle of a clear bar, a control centre under it, and wallpaper changes drawn by a shader.
 
@@ -13,7 +13,6 @@ Built on Omarchy 4.5.0 (Hyprland 0.56). It is a set of Omarchy shell plugins plu
 | Clock | `plugins/galawaydude.clock` | Omarchy's clock, with left click opening the control centre. |
 | Wallpaper transitions | `plugins/galawaydude.background` | Omarchy's background plugin with the reveal replaced by two shader transitions: pixel colonies eating through the old wallpaper, and an outline drawn around the wallpaper's character. |
 | Alarm | `plugins/galawaydude.alarm`, `alarm/` | A daily alarm that wakes the laptop from suspend, with a prompt to set it. |
-| Theme | `theme/918742` | The jade palette and icon colour. |
 | Layout | `config/shell.json` | Which widget sits where on the bar, and the clear bar background. |
 
 Four more plugins are used but live in their own repos, and `install.sh` clones them: [omarchy-overview](https://github.com/galawaydude/omarchy-overview), [omarchy-sysmon](https://github.com/galawaydude/omarchy-sysmon), [omarchy-timer](https://github.com/galawaydude/omarchy-timer) and [omarchy-key-promoter](https://github.com/ForrestKnight/omarchy-key-promoter).
@@ -21,18 +20,18 @@ Four more plugins are used but live in their own repos, and `install.sh` clones 
 ## Install
 
 ```sh
-git clone https://github.com/galawaydude/omarchy-setup
-cd omarchy-setup
+git clone https://github.com/galawaydude/desktop
+cd desktop
 ./install.sh        # ./install.sh -n only says what it would do
 ```
 
-Anything it replaces is kept beside it with a `.bak.<time>` suffix. When it finishes it lists the three things it leaves to you: adding wallpapers, the alarm's one-time root setup, and making outline maps.
+Anything it replaces is kept: plugins go to `~/.config/omarchy/plugin-backups/`, and `shell.json` stays beside the new one with a `.bak.<time>` suffix. When it finishes it lists the two things it leaves to you: the alarm's one-time root setup, and making outline maps.
 
 The plugin ids start with `galawaydude.`, and `config/shell.json` refers to them by that name, so they keep that name whatever the user on the new machine is called.
 
 ## Not in the repo
 
-- **Wallpapers.** Most of mine are other people's artwork, which is not mine to republish.
+- **Wallpapers and themes.** Only the plugins and the bar config are here.
 - **Outline maps.** They are made from each wallpaper, so they are made again on each machine (`make-outline.py`, see the end of `install.sh`).
 - **Alarm sounds.** The fallback ring is generated at install; a custom one goes at `~/.config/alarm/sound`.
 
