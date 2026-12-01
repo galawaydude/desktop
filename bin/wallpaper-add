@@ -1,0 +1,124 @@
+#!/bin/bash
+# Adds wallpapers to the current theme and makes their outline maps, so the
+# outline transition works for them.
+#
+#   wallpaper-add IMAGE...       add these images and make their maps
+#   wallpaper-add -s IMAGE       the same, then switch to it
+#   wallpaper-add --all          make maps for every wallpaper of the current
+#                                theme that does not have one yet
+#
+# The cut-out model runs on one core at the lowest priority, one image at a
+# time. Each image takes about half a minute and, while it runs, 8 to 9 GB of
+# memory: close anything heavy first. A wallpaper with no clear character gets
+# no map and keeps the pixel-colony transition; that is remembered, so it is
+# not tried again. To force that for a wallpaper whose outline looks wrong,
+# add its file name to no-outline.txt in the background plugin's folder.
+
+set -euo pipefail
+
+plugin=$HOME/.config/omarchy/plugins/galawaydude.background
+cache=$HOME/.cache/omarchy-wallfx/masks
+theme=$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null || true)
+dest=$HOME/.config/omarchy/backgrounds/$theme
+
+usage() { sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; }
+
+[[ -n $theme ]] || { echo "No current theme found."; exit 1; }
+[[ -f $plugin/make-outline.py ]] || { echo "The background plugin is not installed ($plugin)."; exit 1; }
+command -v uv >/dev/null || { echo "This needs uv (omarchy pkg add uv)."; exit 1; }
+
+set_after=0
+all=0
+images=()
+for arg in "$@"; do
+  case $arg in
+  -s | --set) set_after=1 ;;
+  --all) all=1 ;;
+  -h | --help) usage; exit 0 ;;
+  *) images+=("$arg") ;;
+  esac
+done
+
+if ((all)); then
+  while IFS= read -r -d '' file; do images+=("$file"); done < <(
+    find -L "$dest" "$HOME/.local/state/omarchy/current/theme/backgrounds" -maxdepth 1 -type f \
+      \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0 2>/dev/null | sort -z
+  )
+fi
+((${#images[@]})) || { usage; exit 1; }
+
+# Whether make-outline.py has already looked at this file (it keys its notes
+# by name and size).
+known() {
+  local key
+  key=$(printf '%s|%s' "$(basename "$1")" "$(stat -c %s "$1")" | sha1sum | cut -c1-16)
+  [[ -f $cache/$key.json ]]
+}
+
+# Wallpapers named in no-outline.txt never get a map, and lose one they have.
+excluded() {
+  [[ -f $plugin/no-outline.txt ]] && grep -qxF -- "$(basename "$1")" "$plugin/no-outline.txt"
+}
+
+drop_excluded() {
+  local index=$plugin/outline/index.json name id
+  [[ -f $index && -f $plugin/no-outline.txt ]] || return 0
+  while IFS= read -r name; do
+    [[ -z $name || $name == \#* ]] && continue
+    id=$(jq -r --arg n "$name" '.[$n] // empty' "$index")
+    [[ -n $id ]] || continue
+    rm -f "$plugin/outline/$id-campo.png" "$plugin/outline/$id-linea.png"
+    # Written in place: the plugin watches this file.
+    jq --arg n "$name" 'del(.[$n])' "$index" >"$index.tmp" && cat "$index.tmp" >"$index" && rm -f "$index.tmp"
+    echo "no outline $name (listed in no-outline.txt)"
+  done <"$plugin/no-outline.txt"
+}
+
+mkdir -p "$dest"
+drop_excluded
+todo=()
+last=""
+for image in "${images[@]}"; do
+  [[ -f $image ]] || { echo "Not a file: $image"; continue; }
+  target=$image
+  # Anything not already among the theme's wallpapers is copied in.
+  if ((!all)) && [[ $(dirname "$(realpath "$image")") != $(realpath "$dest") ]]; then
+    target=$dest/$(basename "$image")
+    if [[ -e $target ]] && ! cmp -s "$image" "$target"; then
+      echo "A different $(basename "$image") is already in the theme; leaving it alone."
+      continue
+    fi
+    if [[ ! -e $target ]]; then
+      cp "$image" "$target"
+      echo "added      $(basename "$target")"
+    fi
+  fi
+  last=$target
+  if excluded "$target"; then
+    ((all)) || echo "no outline $(basename "$target") (listed in no-outline.txt)"
+  elif known "$target"; then
+    ((all)) || echo "has a map  $(basename "$target") (or was found to have no character)"
+  else
+    todo+=("$target")
+  fi
+done
+
+if ((${#todo[@]})); then
+  echo "Making ${#todo[@]} map(s), about half a minute each..."
+  core=$(($(nproc) - 1))
+  cd "$plugin"
+  for image in "${todo[@]}"; do
+    # A fresh process per image, so the model's memory is given back between them.
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nice -n 19 taskset -c "$core" \
+      uv run -q --no-project --python 3.12 --with "rembg[cpu]" --with opencv-python-headless \
+      --with numpy --with pillow make-outline.py "$image" 2>&1 | grep -E '^(outline|contagion|error)' ||
+      echo "failed     $(basename "$image") (often not enough free memory; try again with less open)"
+  done
+else
+  echo "Nothing to make."
+fi
+
+if ((set_after)) && [[ -n $last ]]; then
+  omarchy theme bg set "$last"
+  echo "now showing $(basename "$last")"
+fi

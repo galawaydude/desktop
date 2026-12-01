@@ -13,9 +13,17 @@ It is a set of shell plugins plus a little config. They run on [Omarchy](https:/
 | Clock | `plugins/galawaydude.clock` | Omarchy's clock, with left click opening the control centre. |
 | Wallpaper transitions | `plugins/galawaydude.background` | Omarchy's background plugin with the reveal replaced by two shader transitions: pixel colonies eating through the old wallpaper, and an outline drawn around the wallpaper's character. |
 | Alarm | `plugins/galawaydude.alarm`, `alarm/` | A daily alarm that wakes the laptop from suspend, with a prompt to set it. |
+| Symbols | `plugins/galawaydude.symbols` | Super+Ctrl+M: search and type Greek letters and math symbols. |
+| Clipboard | `plugins/galawaydude.clipboard` | Omarchy's clipboard history, reworked; replaces `omarchy.clipboard`. |
+| wallpaper-add | `bin/wallpaper-add` | Adds wallpapers to the current theme and makes their outline maps (`-s` to switch to it, `--all` for every wallpaper without one). Names in `plugins/galawaydude.background/no-outline.txt` keep the pixel-colony transition. |
+| Hyprland | `hypr/bindings.lua`, `hypr/input.lua` | Super+D overview, Super+T float that fits under the clear bar, Super+H voxtype, Super+Ctrl+M symbols, ZapFast on Super+Shift+Alt+G, omacalc size, 3-finger swipe up/down for the overview. |
+| Herdr | `herdr/` | The `grouped` layout with space groups, a per-tab notepad (Ctrl+Shift+M), keys, and a theme hook so Herdr follows the Omarchy theme. |
+| Packages | `packages.txt` | Extra packages on top of Omarchy; `install.sh` offers to install the missing ones. |
 | Layout | `config/shell.json` | Which widget sits where on the bar, and the clear bar background. |
 
-Four more plugins are used but live in their own repos, and `install.sh` clones them: [omarchy-overview](https://github.com/galawaydude/omarchy-overview), [omarchy-sysmon](https://github.com/galawaydude/omarchy-sysmon), [omarchy-timer](https://github.com/galawaydude/omarchy-timer) and [omarchy-key-promoter](https://github.com/ForrestKnight/omarchy-key-promoter).
+Five more plugins are used but live in their own repos, and `install.sh` clones them: [omarchy-overview](https://github.com/galawaydude/omarchy-overview), [omarchy-sysmon](https://github.com/galawaydude/omarchy-sysmon), [omarchy-timer](https://github.com/galawaydude/omarchy-timer), [omarchy-key-promoter](https://github.com/ForrestKnight/omarchy-key-promoter) and [omarchy-lock-explorer](https://github.com/SirJul1337/omarchy-lock-explorer).
+
+Themes, wallpapers, their ready-made outline maps and the exact bar config live in a private repo, `desktop-assets`. `install.sh` clones it when `gh` is signed in; without it you get the public `config/shell.json` and no themes.
 
 ## Install
 
@@ -31,8 +39,8 @@ The plugin ids start with `galawaydude.`, and `config/shell.json` refers to them
 
 ## Not in the repo
 
-- **Wallpapers and themes.** Only the plugins and the bar config are here.
-- **Outline maps.** They are made from each wallpaper, so they are made again on each machine (`make-outline.py`, see the end of `install.sh`).
+- **Wallpapers, themes and outline maps.** In the private `desktop-assets` repo (see above). Run `wallpaper-add --all` for any wallpaper still without a map.
+- **Machine-specific settings.** Monitor scale (`hypr/monitors.lua`), the Intel video driver line in `hypr/hyprland.lua`, the CPU power cap and SSH/Tailscale setup are per machine and left out.
 - **Alarm sounds.** The fallback ring is generated at install; a custom one goes at `~/.config/alarm/sound`.
 
 ## Things worth knowing

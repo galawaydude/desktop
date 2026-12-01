@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "galawaydude.symbols",
+  "name": "Symbols",
+  "version": "0.1.0",
+  "author": "galawaydude",
+  "license": "MIT",
+  "description": "Search and type Greek letters and math symbols.",
+  "kinds": ["overlay"],
+  "keepLoaded": true,
+  "entryPoints": { "overlay": "Symbols.qml" }
+}

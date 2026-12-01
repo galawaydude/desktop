@@ -1,0 +1,758 @@
+[
+{
+"s": "α",
+"n": "alpha",
+"k": "greek alpha",
+"c": "g a"
+},
+{
+"s": "β",
+"n": "beta",
+"k": "greek beta",
+"c": "g b"
+},
+{
+"s": "γ",
+"n": "gamma",
+"k": "greek gamma",
+"c": "g g"
+},
+{
+"s": "δ",
+"n": "delta",
+"k": "greek delta",
+"c": "g d"
+},
+{
+"s": "ε",
+"n": "epsilon",
+"k": "greek epsilon",
+"c": "g e"
+},
+{
+"s": "ζ",
+"n": "zeta",
+"k": "greek zeta",
+"c": "g z"
+},
+{
+"s": "η",
+"n": "eta",
+"k": "greek eta",
+"c": "g h"
+},
+{
+"s": "θ",
+"n": "theta",
+"k": "greek theta",
+"c": "g q"
+},
+{
+"s": "ι",
+"n": "iota",
+"k": "greek iota",
+"c": "g i"
+},
+{
+"s": "κ",
+"n": "kappa",
+"k": "greek kappa",
+"c": "g k"
+},
+{
+"s": "λ",
+"n": "lambda",
+"k": "greek lambda",
+"c": "g l"
+},
+{
+"s": "μ",
+"n": "mu",
+"k": "greek mu",
+"c": "g m"
+},
+{
+"s": "ν",
+"n": "nu",
+"k": "greek nu",
+"c": "g n"
+},
+{
+"s": "ξ",
+"n": "xi",
+"k": "greek xi",
+"c": "g x"
+},
+{
+"s": "ο",
+"n": "omicron",
+"k": "greek omicron",
+"c": "g o"
+},
+{
+"s": "π",
+"n": "pi",
+"k": "greek pi",
+"c": "g p"
+},
+{
+"s": "ρ",
+"n": "rho",
+"k": "greek rho",
+"c": "g r"
+},
+{
+"s": "σ",
+"n": "sigma",
+"k": "greek sigma",
+"c": "g s"
+},
+{
+"s": "τ",
+"n": "tau",
+"k": "greek tau",
+"c": "g t"
+},
+{
+"s": "υ",
+"n": "upsilon",
+"k": "greek upsilon",
+"c": "g u"
+},
+{
+"s": "φ",
+"n": "phi",
+"k": "greek phi",
+"c": "g f"
+},
+{
+"s": "χ",
+"n": "chi",
+"k": "greek chi",
+"c": "g c"
+},
+{
+"s": "ψ",
+"n": "psi",
+"k": "greek psi",
+"c": "g y"
+},
+{
+"s": "ω",
+"n": "omega",
+"k": "greek omega",
+"c": "g w"
+},
+{
+"s": "ς",
+"n": "final sigma",
+"k": "greek final sigma",
+"c": "g j"
+},
+{
+"s": "ϑ",
+"n": "theta variant",
+"k": "greek theta variant",
+"c": "g J"
+},
+{
+"s": "ϕ",
+"n": "phi variant",
+"k": "greek phi variant",
+"c": "g v"
+},
+{
+"s": "ϵ",
+"n": "epsilon variant lunate",
+"k": "greek epsilon variant lunate",
+"c": "g E"
+},
+{
+"s": "Γ",
+"n": "Gamma capital",
+"k": "greek Gamma capital",
+"c": "g G"
+},
+{
+"s": "Δ",
+"n": "Delta capital",
+"k": "greek Delta capital",
+"c": "g D"
+},
+{
+"s": "Θ",
+"n": "Theta capital",
+"k": "greek Theta capital",
+"c": "g Q"
+},
+{
+"s": "Λ",
+"n": "Lambda capital",
+"k": "greek Lambda capital",
+"c": "g L"
+},
+{
+"s": "Ξ",
+"n": "Xi capital",
+"k": "greek Xi capital",
+"c": "g X"
+},
+{
+"s": "Π",
+"n": "Pi capital",
+"k": "greek Pi capital",
+"c": "g P"
+},
+{
+"s": "Σ",
+"n": "Sigma capital",
+"k": "greek Sigma capital",
+"c": "g S"
+},
+{
+"s": "Υ",
+"n": "Upsilon capital",
+"k": "greek Upsilon capital",
+"c": "g U"
+},
+{
+"s": "Φ",
+"n": "Phi capital",
+"k": "greek Phi capital",
+"c": "g F"
+},
+{
+"s": "Ψ",
+"n": "Psi capital",
+"k": "greek Psi capital",
+"c": "g Y"
+},
+{
+"s": "Ω",
+"n": "Omega capital ohm",
+"k": "greek Omega capital ohm",
+"c": "g W"
+},
+{
+"s": "∪",
+"n": "union",
+"k": "union cup set",
+"c": "x u"
+},
+{
+"s": "∩",
+"n": "intersection",
+"k": "intersection cap set",
+"c": "x n"
+},
+{
+"s": "∈",
+"n": "element of",
+"k": "element of in member set",
+"c": "x e"
+},
+{
+"s": "∉",
+"n": "not element of",
+"k": "not element of not in set",
+"c": "x E"
+},
+{
+"s": "⊂",
+"n": "subset",
+"k": "subset set",
+"c": "x s"
+},
+{
+"s": "⊆",
+"n": "subset or equal",
+"k": "subset or equal subseteq set",
+"c": "x S"
+},
+{
+"s": "⊃",
+"n": "superset",
+"k": "superset set",
+"c": "x p"
+},
+{
+"s": "⊇",
+"n": "superset or equal",
+"k": "superset or equal supseteq set",
+"c": "x P"
+},
+{
+"s": "∅",
+"n": "empty set",
+"k": "empty set null emptyset",
+"c": "x 0"
+},
+{
+"s": "∖",
+"n": "set minus",
+"k": "set minus difference setminus",
+"c": "x \\"
+},
+{
+"s": "ℕ",
+"n": "naturals",
+"k": "naturals natural numbers N",
+"c": "x N"
+},
+{
+"s": "ℤ",
+"n": "integers",
+"k": "integers Z",
+"c": "x Z"
+},
+{
+"s": "ℚ",
+"n": "rationals",
+"k": "rationals Q",
+"c": "x Q"
+},
+{
+"s": "ℝ",
+"n": "reals",
+"k": "reals real numbers R",
+"c": "x R"
+},
+{
+"s": "ℂ",
+"n": "complex numbers",
+"k": "complex numbers C",
+"c": "x C"
+},
+{
+"s": "∀",
+"n": "for all",
+"k": "for all forall universal",
+"c": "x a"
+},
+{
+"s": "∃",
+"n": "there exists",
+"k": "there exists exists existential",
+"c": "x x"
+},
+{
+"s": "∄",
+"n": "does not exist",
+"k": "does not exist nexists",
+"c": "x X"
+},
+{
+"s": "∧",
+"n": "and",
+"k": "and logical and wedge",
+"c": "x &"
+},
+{
+"s": "∨",
+"n": "or",
+"k": "or logical or vee",
+"c": "x |"
+},
+{
+"s": "¬",
+"n": "not",
+"k": "not logical negation",
+"c": "x !"
+},
+{
+"s": "⊤",
+"n": "top",
+"k": "top true tautology",
+"c": "x t"
+},
+{
+"s": "⊥",
+"n": "bottom perpendicular",
+"k": "bottom perpendicular false perp",
+"c": "x T"
+},
+{
+"s": "⊢",
+"n": "proves",
+"k": "proves turnstile entails",
+"c": ""
+},
+{
+"s": "⊨",
+"n": "models",
+"k": "models double turnstile",
+"c": ""
+},
+{
+"s": "∴",
+"n": "therefore",
+"k": "therefore",
+"c": ""
+},
+{
+"s": "∵",
+"n": "because",
+"k": "because since",
+"c": ""
+},
+{
+"s": "∞",
+"n": "infinity",
+"k": "infinity inf",
+"c": "x i"
+},
+{
+"s": "∂",
+"n": "partial",
+"k": "partial partial derivative",
+"c": "x d"
+},
+{
+"s": "∇",
+"n": "nabla",
+"k": "nabla del gradient",
+"c": "x D"
+},
+{
+"s": "∫",
+"n": "integral",
+"k": "integral int",
+"c": "x I"
+},
+{
+"s": "∬",
+"n": "double integral",
+"k": "double integral",
+"c": ""
+},
+{
+"s": "∮",
+"n": "contour integral",
+"k": "contour integral oint",
+"c": ""
+},
+{
+"s": "√",
+"n": "square root",
+"k": "square root sqrt radical",
+"c": "x r"
+},
+{
+"s": "∛",
+"n": "cube root",
+"k": "cube root",
+"c": ""
+},
+{
+"s": "∑",
+"n": "summation",
+"k": "summation sum sigma",
+"c": "x +"
+},
+{
+"s": "∏",
+"n": "product",
+"k": "product prod pi",
+"c": "x *"
+},
+{
+"s": "∆",
+"n": "increment",
+"k": "increment delta change",
+"c": ""
+},
+{
+"s": "ℓ",
+"n": "script l",
+"k": "script l ell",
+"c": ""
+},
+{
+"s": "ℏ",
+"n": "h bar",
+"k": "h bar planck hbar",
+"c": ""
+},
+{
+"s": "≡",
+"n": "identical",
+"k": "identical equivalent congruent triple equals",
+"c": "x 3"
+},
+{
+"s": "≈",
+"n": "approximately",
+"k": "approximately approx almost equal",
+"c": "x ~"
+},
+{
+"s": "≠",
+"n": "not equal",
+"k": "not equal neq",
+"c": "x /"
+},
+{
+"s": "≤",
+"n": "less or equal",
+"k": "less or equal leq",
+"c": ""
+},
+{
+"s": "≥",
+"n": "greater or equal",
+"k": "greater or equal geq",
+"c": ""
+},
+{
+"s": "≪",
+"n": "much less",
+"k": "much less",
+"c": ""
+},
+{
+"s": "≫",
+"n": "much greater",
+"k": "much greater",
+"c": ""
+},
+{
+"s": "∝",
+"n": "proportional",
+"k": "proportional propto varies",
+"c": "x %"
+},
+{
+"s": "±",
+"n": "plus minus",
+"k": "plus minus pm",
+"c": ""
+},
+{
+"s": "∓",
+"n": "minus plus",
+"k": "minus plus mp",
+"c": ""
+},
+{
+"s": "×",
+"n": "times",
+"k": "times multiply cross",
+"c": "x ."
+},
+{
+"s": "÷",
+"n": "divide",
+"k": "divide division",
+"c": "x :"
+},
+{
+"s": "·",
+"n": "dot",
+"k": "dot cdot middle dot",
+"c": "x ,"
+},
+{
+"s": "∘",
+"n": "compose",
+"k": "compose circle ring composition",
+"c": "x o"
+},
+{
+"s": "⊕",
+"n": "direct sum",
+"k": "direct sum xor oplus circled plus",
+"c": ""
+},
+{
+"s": "⊗",
+"n": "tensor",
+"k": "tensor otimes circled times",
+"c": ""
+},
+{
+"s": "°",
+"n": "degree",
+"k": "degree deg",
+"c": ""
+},
+{
+"s": "′",
+"n": "prime",
+"k": "prime minute",
+"c": ""
+},
+{
+"s": "″",
+"n": "double prime",
+"k": "double prime second",
+"c": ""
+},
+{
+"s": "∠",
+"n": "angle",
+"k": "angle",
+"c": ""
+},
+{
+"s": "∥",
+"n": "parallel",
+"k": "parallel",
+"c": ""
+},
+{
+"s": "⊥",
+"n": "perpendicular",
+"k": "perpendicular perp",
+"c": ""
+},
+{
+"s": "⌊",
+"n": "floor left",
+"k": "floor left",
+"c": ""
+},
+{
+"s": "⌋",
+"n": "floor right",
+"k": "floor right",
+"c": ""
+},
+{
+"s": "⌈",
+"n": "ceiling left",
+"k": "ceiling left ceil",
+"c": ""
+},
+{
+"s": "⌉",
+"n": "ceiling right",
+"k": "ceiling right ceil",
+"c": ""
+},
+{
+"s": "⟨",
+"n": "angle bracket left",
+"k": "angle bracket left langle",
+"c": ""
+},
+{
+"s": "⟩",
+"n": "angle bracket right",
+"k": "angle bracket right rangle",
+"c": ""
+},
+{
+"s": "ℵ",
+"n": "aleph",
+"k": "aleph cardinal",
+"c": ""
+},
+{
+"s": "‰",
+"n": "per mille",
+"k": "per mille",
+"c": ""
+},
+{
+"s": "→",
+"n": "right arrow",
+"k": "right arrow to implies maps",
+"c": "x - >"
+},
+{
+"s": "←",
+"n": "left arrow",
+"k": "left arrow gets",
+"c": "x < -"
+},
+{
+"s": "↔",
+"n": "left right arrow",
+"k": "left right arrow bidirectional",
+"c": "x < >"
+},
+{
+"s": "⇒",
+"n": "implies",
+"k": "implies double right arrow",
+"c": "x = >"
+},
+{
+"s": "⇐",
+"n": "implied by",
+"k": "implied by double left arrow",
+"c": ""
+},
+{
+"s": "⇔",
+"n": "if and only if",
+"k": "if and only if iff double arrow",
+"c": "x < = >"
+},
+{
+"s": "↦",
+"n": "maps to",
+"k": "maps to mapsto",
+"c": ""
+},
+{
+"s": "↑",
+"n": "up arrow",
+"k": "up arrow",
+"c": ""
+},
+{
+"s": "↓",
+"n": "down arrow",
+"k": "down arrow",
+"c": ""
+},
+{
+"s": "²",
+"n": "squared",
+"k": "squared superscript 2",
+"c": ""
+},
+{
+"s": "³",
+"n": "cubed",
+"k": "cubed superscript 3",
+"c": ""
+},
+{
+"s": "ⁿ",
+"n": "superscript n",
+"k": "superscript n",
+"c": ""
+},
+{
+"s": "⁻¹",
+"n": "inverse",
+"k": "inverse superscript minus one",
+"c": ""
+},
+{
+"s": "₀",
+"n": "subscript 0",
+"k": "subscript 0",
+"c": ""
+},
+{
+"s": "₁",
+"n": "subscript 1",
+"k": "subscript 1",
+"c": ""
+},
+{
+"s": "₂",
+"n": "subscript 2",
+"k": "subscript 2",
+"c": ""
+},
+{
+"s": "ₙ",
+"n": "subscript n",
+"k": "subscript n",
+"c": ""
+}
+]

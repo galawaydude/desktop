@@ -4,12 +4,12 @@
     "layout": {
       "center": [
         {
-          "id": "galawaydude.clock",
           "birthYear": 0,
           "format": "ddd d MMM h:mm AP",
           "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "galawaydude.clock",
           "lifeExpectancy": 60,
-          "verticalFormat": "HH\n—\nmm"
+          "verticalFormat": "HH\n\u2014\nmm"
         }
       ],
       "centerBegin": [
@@ -29,6 +29,19 @@
         }
       ],
       "centerEnd": [
+        {
+          "id": "omarchy.elsewhen",
+          "cities": [
+            {
+              "name": "Kolkata",
+              "zone": "Asia/Kolkata"
+            },
+            {
+              "name": "Dallas",
+              "zone": "America/Chicago"
+            }
+          ]
+        },
         {
           "id": "omarchy.weather"
         },
@@ -51,6 +64,9 @@
       "right": [
         {
           "id": "omarchy.tray"
+        },
+        {
+          "id": "omarchy.tailscale"
         },
         {
           "id": "omarchy.keyboard-layout"
@@ -81,12 +97,6 @@
     },
     "position": "top"
   },
-  "cloneSourceRestores": [
-    "galawaydude.background"
-  ],
-  "disabledPlugins": [
-    "omarchy.background"
-  ],
   "dock": {
     "pinned": [
       "org.gnome.Nautilus",
@@ -114,8 +124,30 @@
       "id": "galawaydude.alarm"
     },
     {
+      "id": "galawaydude.symbols"
+    },
+    {
       "id": "galawaydude.background"
+    },
+    {
+      "id": "galawaydude.clipboard"
+    },
+    {
+      "id": "io.github.sirjul1337.lock-explorer",
+      "tourSeen": true,
+      "openAs": "panel",
+      "design": "editorial"
     }
   ],
-  "version": 1
+  "version": 1,
+  "disabledPlugins": [
+    "omarchy.background",
+    "omarchy.clipboard",
+    "omarchy.lock"
+  ],
+  "cloneSourceRestores": [
+    "galawaydude.background",
+    "galawaydude.clipboard",
+    "io.github.sirjul1337.lock-explorer"
+  ]
 }

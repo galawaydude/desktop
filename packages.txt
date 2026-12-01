@@ -1,0 +1,43 @@
+# Extra packages on top of Omarchy. install.sh offers to install these with
+# `omarchy pkg add` (falls back to yay for AUR ones). Delete lines you don't want.
+# --- needed by this desktop ---
+cava
+herdr-app
+python-pywalfox
+# --- apps ---
+1password-cli
+anki
+antigravity
+bitwarden
+bitwarden-cli
+chess-tui
+claude-desktop
+doomretro
+firefox
+grok-bot
+htop
+kdenlive
+krecorder
+lazydocker
+learnharness-bin
+minecraft-launcher
+obs-studio
+omazed
+owe-lockfeed
+pandoc-cli
+rnote
+snapshot
+spotifast-bin
+stockfish
+tack
+tailscale
+thunderbird
+voxtype-bin
+xournalpp
+zapfast-bin
+zed
+# --- dev ---
+android-tools
+clang
+jdk21-openjdk
+llvm

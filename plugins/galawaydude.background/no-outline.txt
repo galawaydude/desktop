@@ -1,0 +1,10 @@
+# Wallpapers that keep the pixel-colony transition even though the cut-out
+# model finds something in them: what it outlines there is not a character
+# (a bridge, a building, a patch of field), and tracing it looks like a
+# mistake. One file name per line. wallpaper-add never makes a map for these;
+# add a name here when an outline looks wrong, then run:  wallpaper-add --all
+pixel-pokemon-qrmykq.png
+chill-cartoon.jpg
+anime-6lpgqx.jpg
+art-valle-5ymj95.jpg
+dark-1qg7g1.jpg
