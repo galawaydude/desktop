@@ -104,8 +104,6 @@ if [[ -d $assets/themes ]]; then
   run cp -r "$assets/backgrounds/." "$HOME/.config/omarchy/backgrounds/"
   run cp -r "$assets/outline/." "$plugins/galawaydude.background/outline/"
   run cp -r "$assets/wallfx-notes/." "$HOME/.cache/omarchy-wallfx/masks/"
-  run mkdir -p "$HOME/Wallpapers/mine"
-  run cp -rn "$assets/wallpapers/." "$HOME/Wallpapers/mine/"
   shell_src=$assets/config/shell.json
 else
   say "  not available (sign in with: gh auth login, then run this again)"
