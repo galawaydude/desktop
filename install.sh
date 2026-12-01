@@ -1,7 +1,8 @@
 #!/bin/bash
 # Puts this desktop onto a machine: the shell plugins, the bar layout, the
 # Hyprland overrides, the alarm, and (from the private
-# desktop-assets repo, when gh can reach it) themes, wallpapers and outline maps.
+# desktop-assets folder, when it is next to this repo or in ~/Downloads) themes,
+# wallpapers and outline maps.
 # Anything it would overwrite is kept beside it with a .bak.<time> suffix.
 # Run it again any time; it is safe to repeat.
 #
@@ -91,13 +92,13 @@ else
   fi
 fi
 
-say "Themes, wallpapers and outline maps (private desktop-assets repo)"
-assets=$HOME/Projects/desktop-assets
-if [[ ! -d $assets/.git ]] && command -v gh >/dev/null && gh auth status &>/dev/null; then
-  run mkdir -p "$HOME/Projects"
-  run gh repo clone galawaydude/desktop-assets "$assets" -- --quiet || true
-fi
-if [[ -d $assets/themes ]]; then
+say "Themes, wallpapers and outline maps (desktop-assets folder, not on GitHub)"
+assets=""
+for dir in "${DESKTOP_ASSETS:-}" "$here/../desktop-assets" "$HOME/Downloads/desktop-assets"; do
+  [[ -n $dir && -d $dir/themes ]] && { assets=$dir; break; }
+done
+if [[ -n $assets ]]; then
+  say "  from $assets"
   run mkdir -p "$HOME/.config/omarchy/themes" "$HOME/.config/omarchy/backgrounds" \
     "$plugins/galawaydude.background/outline" "$HOME/.cache/omarchy-wallfx/masks"
   run cp -r "$assets/themes/." "$HOME/.config/omarchy/themes/"
@@ -106,7 +107,7 @@ if [[ -d $assets/themes ]]; then
   run cp -r "$assets/wallfx-notes/." "$HOME/.cache/omarchy-wallfx/masks/"
   shell_src=$assets/config/shell.json
 else
-  say "  not available (sign in with: gh auth login, then run this again)"
+  say "  no desktop-assets folder found (copy it to ~/Downloads/desktop-assets, then run this again)"
   shell_src=$here/config/shell.json
 fi
 

@@ -22,7 +22,7 @@ It is a set of shell plugins plus a little config. They run on [Omarchy](https:/
 
 Five more plugins are used but live in their own repos, and `install.sh` clones them: [omarchy-overview](https://github.com/galawaydude/omarchy-overview), [omarchy-sysmon](https://github.com/galawaydude/omarchy-sysmon), [omarchy-timer](https://github.com/galawaydude/omarchy-timer), [omarchy-key-promoter](https://github.com/ForrestKnight/omarchy-key-promoter) and [omarchy-lock-explorer](https://github.com/SirJul1337/omarchy-lock-explorer).
 
-Themes, wallpapers, their ready-made outline maps and the exact bar config live in a private repo, `desktop-assets`. `install.sh` clones it when `gh` is signed in; without it you get the public `config/shell.json` and no themes.
+Themes, wallpapers, their ready-made outline maps and the exact bar config are kept off GitHub, in a `desktop-assets` folder copied over by hand. `install.sh` looks for it beside this repo or in `~/Downloads/desktop-assets` (or `DESKTOP_ASSETS=<path>`); without it you get the public `config/shell.json` and no themes.
 
 ## Install
 
@@ -38,7 +38,7 @@ The plugin ids start with `galawaydude.`, and `config/shell.json` refers to them
 
 ## Not in the repo
 
-- **Wallpapers, themes and outline maps.** In the private `desktop-assets` repo (see above). Run `wallpaper-add --all` for any wallpaper still without a map.
+- **Wallpapers, themes and outline maps.** In the `desktop-assets` folder (see above), not on GitHub. Run `wallpaper-add --all` for any wallpaper still without a map.
 - **Machine-specific settings.** Monitor scale (`hypr/monitors.lua`), the Intel video driver line in `hypr/hyprland.lua`, the CPU power cap and SSH/Tailscale setup are per machine and left out.
 - **Alarm sounds.** The fallback ring is generated at install; a custom one goes at `~/.config/alarm/sound`.
 
