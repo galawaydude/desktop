@@ -17,7 +17,6 @@ It is a set of shell plugins plus a little config. They run on [Omarchy](https:/
 | Clipboard | `plugins/galawaydude.clipboard` | Omarchy's clipboard history, reworked; replaces `omarchy.clipboard`. |
 | wallpaper-add | `bin/wallpaper-add` | Adds wallpapers to the current theme and makes their outline maps (`-s` to switch to it, `--all` for every wallpaper without one). Names in `plugins/galawaydude.background/no-outline.txt` keep the pixel-colony transition. |
 | Hyprland | `hypr/bindings.lua`, `hypr/input.lua` | Super+D overview, Super+T float that fits under the clear bar, Super+H voxtype, Super+Ctrl+M symbols, ZapFast on Super+Shift+Alt+G, omacalc size, 3-finger swipe up/down for the overview. |
-| Herdr | `herdr/` | The `grouped` layout with space groups, a per-tab notepad (Ctrl+Shift+M), keys, and a theme hook so Herdr follows the Omarchy theme. |
 | Packages | `packages.txt` | Extra packages on top of Omarchy; `install.sh` offers to install the missing ones. |
 | Layout | `config/shell.json` | Which widget sits where on the bar, and the clear bar background. |
 

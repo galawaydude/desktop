@@ -2,7 +2,6 @@
 # `omarchy pkg add` (falls back to yay for AUR ones). Delete lines you don't want.
 # --- needed by this desktop ---
 cava
-herdr-app
 python-pywalfox
 # --- apps ---
 1password-cli

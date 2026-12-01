@@ -1,6 +1,6 @@
 #!/bin/bash
 # Puts this desktop onto a machine: the shell plugins, the bar layout, the
-# Hyprland overrides, Herdr's mods, the alarm, and (from the private
+# Hyprland overrides, the alarm, and (from the private
 # desktop-assets repo, when gh can reach it) themes, wallpapers and outline maps.
 # Anything it would overwrite is kept beside it with a .bak.<time> suffix.
 # Run it again any time; it is safe to repeat.
@@ -126,31 +126,6 @@ for f in bindings.lua input.lua; do
   run cp "$here/hypr/$f" "$dest"
 done
 
-say "Herdr (grouped spaces, notepad, keys, theme that follows Omarchy)"
-herdr=$HOME/.config/herdr-app
-run mkdir -p "$herdr/mods" "$herdr/layouts" "$herdr/themes" "$HOME/.config/omarchy/hooks/theme-set.d"
-for dir in "$here"/herdr/mods/*/; do
-  run mkdir -p "$herdr/mods/$(basename "$dir")"
-  run cp -r "$dir." "$herdr/mods/$(basename "$dir")/"
-done
-run cp "$here/herdr/layouts/grouped.json" "$herdr/layouts/grouped.json"
-if [[ -e $herdr/keys.json ]] && ! cmp -s "$here/herdr/keys.json" "$herdr/keys.json"; then keep "$herdr/keys.json"; fi
-run cp "$here/herdr/keys.json" "$herdr/keys.json"
-run install -m 755 "$here/herdr/hooks/20-herdr-theme" "$HOME/.config/omarchy/hooks/theme-set.d/20-herdr-theme"
-if ((!dry)); then
-  python3 - "$herdr" <<'PY2'
-import json, os, sys
-d = sys.argv[1]
-for name, key, value in (("shared.json", "layout", "grouped"), ("settings.json", "theme", "omarchy")):
-    path = os.path.join(d, name)
-    try: data = json.load(open(path))
-    except Exception: data = {}
-    data[key] = value
-    json.dump(data, open(path, "w"), indent=2)
-PY2
-  "$HOME/.config/omarchy/hooks/theme-set.d/20-herdr-theme" || true
-fi
-
 say "Alarm"
 run mkdir -p "$HOME/.local/bin" "$HOME/.local/share/alarm/root" "$HOME/.config/alarm"
 for script in alarm alarm-ring alarm-wake; do
@@ -192,6 +167,4 @@ Done. Left to you:
      New wallpapers from now on:  wallpaper-add -s IMAGE
 
   3. Pick your theme (Omarchy menu > Style > Theme) so the wallpapers show up.
-
-  4. Restart Herdr if it was open, so it picks up the grouped layout.
 EOF
